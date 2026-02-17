@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NailAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <div class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">💅</div>
+            <h2>NailAI</h2>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about" class="active">About</a>
+            <a href="/nail">Diagnose</a>
+            <div class="nav-search">
+                <span class="search-icon">🔍</span>
+                <form action="/search" method="get">
+                    <input type="text" name="q" placeholder="Search diseases...">
+                </form>
+            </div>
+            <a href="/nail" class="nav-btn">Start Free →</a>
+        </div>
+        <div class="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ============ ABOUT HERO ============ -->
+    <div class="about-hero">
+        <div>
+            <span class="section-tag" style="background:rgba(94,234,212,0.15); color:var(--primary-light);">About
+                Us</span>
+            <h1>About NailAI</h1>
+            <p>Pioneering AI-powered nail disease detection for accessible healthcare worldwide</p>
+        </div>
+    </div>
+
+    <!-- ============ ABOUT CONTENT ============ -->
+    <div class="about-content">
+
+        <!-- Mission -->
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/about-mission.jpg') }}" alt="Our Mission"
+                    onerror="this.style.background='linear-gradient(135deg, #0d9488, #0f766e)'; this.style.height='400px';">
+            </div>
+            <div class="about-text">
+                <span class="section-tag">Our Mission</span>
+                <h2>Making Healthcare Accessible Through AI</h2>
+                <p>
+                    NailAI is a cutting-edge deep learning project that utilizes the VGG16
+                    convolutional neural network architecture to detect and classify nail
+                    diseases from images. Our mission is to make preliminary medical
+                    screening accessible to everyone, everywhere.
+                </p>
+                <p>
+                    Nail diseases often go undiagnosed due to lack of awareness and access
+                    to dermatologists. Our system bridges this gap by providing instant,
+                    AI-powered analysis that can help identify potential conditions early.
+                </p>
+            </div>
+        </div>
+
+        <!-- Technology -->
+        <div class="about-grid reverse">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/about-tech.jpg') }}" alt="Our Technology"
+                    onerror="this.style.background='linear-gradient(135deg, #1e40af, #3b82f6)'; this.style.height='400px';">
+            </div>
+            <div class="about-text">
+                <span class="section-tag">Technology</span>
+                <h2>Powered by VGG16 Deep Learning</h2>
+                <p>
+                    VGG16 is a renowned convolutional neural network architecture developed
+                    by the Visual Geometry Group at Oxford University. It consists of 16
+                    weight layers and has proven exceptional performance in image
+                    classification tasks.
+                </p>
+                <p>
+                    Our model has been fine-tuned on a curated dataset of nail disease
+                    images, achieving high accuracy in identifying over 20 different nail
+                    conditions including fungal infections, nutritional deficiencies, and
+                    systemic disease indicators.
+                </p>
+            </div>
+        </div>
+
+        <!-- How the Model Works -->
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/about-model.jpg') }}" alt="Model Architecture"
+                    onerror="this.style.background='linear-gradient(135deg, #f59e0b, #d97706)'; this.style.height='400px';">
+            </div>
+            <div class="about-text">
+                <span class="section-tag">How It Works</span>
+                <h2>From Image to Diagnosis</h2>
+                <p>
+                    When you upload a nail image, it goes through several processing steps:
+                </p>
+                <p>
+                    <strong>1. Preprocessing:</strong> The image is resized to 224×224 pixels
+                    and normalized to match the model's expected input format.
+                </p>
+                <p>
+                    <strong>2. Feature Extraction:</strong> The VGG16 network extracts
+                    hierarchical features from the image through its convolutional layers.
+                </p>
+                <p>
+                    <strong>3. Classification:</strong> The extracted features are passed through
+                    fully connected layers to predict the disease category with a confidence score.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TECH STACK ============ -->
+    <div class="tech-section">
+        <div class="section-header">
+            <span class="section-tag">Technology Stack</span>
+            <h2>Built With Modern Tools</h2>
+            <p>Leveraging the best technologies for accurate and fast predictions</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <span class="tech-emoji">🐍</span>
+                <h4>Python</h4>
+                <p>Core programming language</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🧠</span>
+                <h4>TensorFlow/Keras</h4>
+                <p>Deep learning framework</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🌐</span>
+                <h4>Flask</h4>
+                <p>Web application framework</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🎨</span>
+                <h4>HTML/CSS/JS</h4>
+                <p>Frontend technologies</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">📊</span>
+                <h4>NumPy</h4>
+                <p>Numerical computing</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🖼️</span>
+                <h4>VGG16</h4>
+                <p>CNN architecture</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">📁</span>
+                <h4>Image Processing</h4>
+                <p>Preprocessing pipeline</p>
+            </div>
+            <div class="tech-card">
+                <span class="tech-emoji">🔧</span>
+                <h4>Transfer Learning</h4>
+                <p>Pre-trained weights</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TEAM ============ -->
+    <div class="team-section">
+        <div class="section-header">
+            <span class="section-tag">Our Team</span>
+            <h2>Meet the Creators</h2>
+            <p>The passionate team behind NailAI</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h4>Developer 1</h4>
+                <span class="role">ML Engineer</span>
+                <p>Responsible for model training and optimization using VGG16 architecture</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h4>Developer 2</h4>
+                <span class="role">Full Stack Developer</span>
+                <p>Built the web application and integrated the ML model with Flask</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👨‍🔬</div>
+                <h4>Developer 3</h4>
+                <span class="role">Data Scientist</span>
+                <p>Dataset curation, preprocessing, and model evaluation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FEEDBACK SECTION ============ -->
+    <div class="feedback-section" id="feedback">
+        <div class="feedback-container">
+            <div class="feedback-info">
+                <span class="section-tag"
+                    style="background:rgba(94,234,212,0.15); color:var(--primary-light);">Contact</span>
+                <h2>We'd Love Your Feedback</h2>
+                <p>
+                    Help us improve NailAI by sharing your experience. Your feedback
+                    is invaluable in making our system better for everyone.
+                </p>
+                <ul class="contact-items">
+                    <li>
+                        <span class="contact-icon">📧</span>
+                        contact@nailai.com
+                    </li>
+                    <li>
+                        <span class="contact-icon">📱</span>
+                        +91 98765 43210
+                    </li>
+                    <li>
+                        <span class="contact-icon">📍</span>
+                        Computer Science Department
+                    </li>
+                    <li>
+                        <span class="contact-icon">🕐</span>
+                        Mon - Fri, 9:00 AM - 6:00 PM
+                    </li>
+                </ul>
+            </div>
+
+            <form class="feedback-form" action="/submit-feedback" method="POST">
+                {% if request.args.get('feedback') == 'success' %}
+                <div class="alert alert-success">
+                    ✅ Thank you for your feedback! We appreciate it.
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Rate Your Experience</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating" value="5" id="star5">
+                        <label for="star5">⭐</label>
+                        <input type="radio" name="rating" value="4" id="star4">
+                        <label for="star4">⭐</label>
+                        <input type="radio" name="rating" value="3" id="star3">
+                        <label for="star3">⭐</label>
+                        <input type="radio" name="rating" value="2" id="star2">
+                        <label for="star2">⭐</label>
+                        <input type="radio" name="rating" value="1" id="star1" checked>
+                        <label for="star1">⭐</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea name="message" placeholder="Share your experience with NailAI..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                    📨 Send Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💅 NailAI</h3>
+                <p>AI-powered nail disease detection system using deep learning and VGG16 architecture for accurate,
+                    instant diagnosis.</p>
+                <div class="social-links">
+                    <a class="social-link">📘</a>
+                    <a class="social-link">🐦</a>
+                    <a class="social-link">📸</a>
+                    <a class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/nail">Diagnose</a>
+                <a href="/search?q=">All Diseases</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="/about">How It Works</a>
+                <a href="/about">Technology</a>
+                <a href="/about#feedback">Contact</a>
+                <a href="/about">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Disclaimer</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NailAI — Nail Disease Detection System. Powered by Deep Learning (VGG16). For educational purposes
+                only.</p>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.about-grid, .tech-card, .team-card').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+
+</html>

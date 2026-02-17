@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NailAI - Nail Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <div class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">💅</div>
+            <h2>NailAI</h2>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="active">Home</a>
+            <a href="/about">About</a>
+            <a href="/nail">Diagnose</a>
+            <div class="nav-search">
+                <span class="search-icon">🔍</span>
+                <form action="/search" method="get">
+                    <input type="text" name="q" placeholder="Search diseases...">
+                </form>
+            </div>
+            <a href="/nail" class="nav-btn">Start Free →</a>
+        </div>
+        <div class="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <div class="hero">
+        <!-- Floating Particles -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    AI-Powered Detection System
+                </div>
+                <h1>
+                    Detect Nail Diseases<br>
+                    with <span class="highlight">Deep Learning</span>
+                </h1>
+                <p>
+                    Upload a nail image and get instant AI diagnosis powered by VGG16
+                    deep learning architecture. Accurate, fast, and accessible
+                    healthcare at your fingertips.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/nail" class="btn btn-primary">
+                        🔬 Start Diagnosis
+                    </a>
+                    <a href="/about" class="btn btn-outline">
+                        Learn More →
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="counter1">20+</span>
+                        <span class="stat-label">Diseases Detected</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="counter2">95%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="counter3">
+                            < 5s</span>
+                                <span class="stat-label">Detection Time</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="hero-image-ring"></div>
+                    <img src="{{ url_for('static', filename='images/hero-nail.jpg') }}" alt="Nail Analysis"
+                        class="hero-main-image"
+                        onerror="this.style.background='linear-gradient(135deg, #0d9488, #0f766e)'; this.alt='🔬'; this.style.display='flex'; this.style.fontSize='80px';">
+
+                    <!-- Floating Cards -->
+                    <div class="floating-card card-1">
+                        <div class="fc-icon">✅</div>
+                        <div class="fc-title">VGG16 Model</div>
+                        <div class="fc-desc">Deep Learning</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="fc-icon">⚡</div>
+                        <div class="fc-title">Instant Results</div>
+                        <div class="fc-desc">Real-time Analysis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FEATURES ============ -->
+    <div class="features-section">
+        <div class="section-header">
+            <span class="section-tag">Features</span>
+            <h2>Why Choose NailAI?</h2>
+            <p>Advanced technology meets healthcare for accurate nail disease detection</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-1">🧠</div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Our VGG16 deep learning model analyzes nail images with high precision and accuracy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-2">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get your diagnosis within seconds. No waiting, no appointments needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-3">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your uploaded images are processed securely and never shared with third parties.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-4">📊</div>
+                <h3>Detailed Reports</h3>
+                <p>Receive comprehensive information about detected conditions including treatment options.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-5">🎯</div>
+                <h3>20+ Conditions</h3>
+                <p>Our model can identify over 20 different nail diseases and conditions accurately.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-6">📱</div>
+                <h3>Easy to Use</h3>
+                <p>Simple upload interface. Just snap a photo of your nail and let AI do the rest.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <div class="how-section">
+        <div class="section-header">
+            <span class="section-tag"
+                style="background:rgba(94,234,212,0.15); color:var(--primary-light);">Process</span>
+            <h2 style="color:white;">How It Works</h2>
+            <p style="color:rgba(255,255,255,0.5);">Three simple steps to get your nail diagnosis</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Upload Image</h3>
+                <p>Take a clear photo of your nail and upload it to our system</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>AI Analysis</h3>
+                <p>Our VGG16 model processes and analyzes the image in real-time</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Get Results</h3>
+                <p>Receive instant diagnosis with confidence score and treatment info</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ DISEASES SHOWCASE ============ -->
+    <div class="diseases-section">
+        <div class="section-header">
+            <span class="section-tag">Conditions</span>
+            <h2>Diseases We Detect</h2>
+            <p>Our AI can identify these nail conditions with high accuracy</p>
+        </div>
+        <div class="diseases-grid">
+            <a href="/disease/onychomycosis" class="disease-card">
+                <span class="disease-emoji">🍄</span>
+                <h4>Onychomycosis</h4>
+                <p>Fungal Infection</p>
+            </a>
+            <a href="/disease/koilonychia" class="disease-card">
+                <span class="disease-emoji">🥄</span>
+                <h4>Koilonychia</h4>
+                <p>Spoon Nails</p>
+            </a>
+            <a href="/disease/clubbing" class="disease-card">
+                <span class="disease-emoji">🫁</span>
+                <h4>Clubbing</h4>
+                <p>Nail Clubbing</p>
+            </a>
+            <a href="/disease/eczema" class="disease-card">
+                <span class="disease-emoji">🩹</span>
+                <h4>Eczema</h4>
+                <p>Inflammatory</p>
+            </a>
+            <a href="/disease/leukonychia" class="disease-card">
+                <span class="disease-emoji">⚪</span>
+                <h4>Leukonychia</h4>
+                <p>White Spots</p>
+            </a>
+            <a href="/disease/yellow nails" class="disease-card">
+                <span class="disease-emoji">💛</span>
+                <h4>Yellow Nails</h4>
+                <p>Discoloration</p>
+            </a>
+            <a href="/disease/bluish nail" class="disease-card">
+                <span class="disease-emoji">💙</span>
+                <h4>Bluish Nail</h4>
+                <p>Cyanosis</p>
+            </a>
+            <a href="/disease/beau_s lines" class="disease-card">
+                <span class="disease-emoji">📐</span>
+                <h4>Beau's Lines</h4>
+                <p>Horizontal Grooves</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============ CTA ============ -->
+    <div class="cta-section">
+        <h2>Ready to Check Your Nails?</h2>
+        <p>Upload your nail image now and get instant AI-powered diagnosis</p>
+        <a href="/nail" class="btn btn-white">🔬 Start Free Diagnosis</a>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💅 NailAI</h3>
+                <p>AI-powered nail disease detection system using deep learning and VGG16 architecture for accurate,
+                    instant diagnosis.</p>
+                <div class="social-links">
+                    <a class="social-link">📘</a>
+                    <a class="social-link">🐦</a>
+                    <a class="social-link">📸</a>
+                    <a class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/nail">Diagnose</a>
+                <a href="/search?q=">All Diseases</a>
+            </div>
+            <div class="footer-col">
+                <h4>Diseases</h4>
+                <a href="/disease/onychomycosis">Onychomycosis</a>
+                <a href="/disease/eczema">Eczema</a>
+                <a href="/disease/clubbing">Clubbing</a>
+                <a href="/disease/koilonychia">Koilonychia</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="/about#feedback">Contact Us</a>
+                <a href="/about">FAQ</a>
+                <a href="/about">Privacy Policy</a>
+                <a href="/about">Terms of Use</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NailAI — Nail Disease Detection System. Powered by Deep Learning (VGG16)</p>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile nav toggle
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step-card, .disease-card').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload - NailAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <div class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">💅</div>
+            <h2>NailAI</h2>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/nail" class="active">Diagnose</a>
+            <div class="nav-search">
+                <span class="search-icon">🔍</span>
+                <form action="/search" method="get">
+                    <input type="text" name="q" placeholder="Search diseases...">
+                </form>
+            </div>
+            <a href="/nail" class="nav-btn">Start Free →</a>
+        </div>
+        <div class="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ============ UPLOAD SECTION ============ -->
+    <div class="upload-section">
+        <div class="upload-wrapper">
+
+            <div class="upload-info" style="animation: fadeInLeft 0.8s ease;">
+                <span class="section-tag" style="background:rgba(94,234,212,0.15); color:var(--primary-light);">AI
+                    Diagnosis</span>
+                <h1>Upload Your <span style="color:var(--primary-light);">Nail Image</span></h1>
+                <p>
+                    Our AI system will analyze your nail image using advanced deep learning
+                    to identify potential diseases and conditions instantly.
+                </p>
+                <ul class="upload-features">
+                    <li>
+                        <span class="check">✓</span>
+                        Supports JPG, JPEG, and PNG formats
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Results generated in under 5 seconds
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Detects 20+ nail conditions
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Includes confidence score & treatment info
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        100% free to use
+                    </li>
+                    <li>
+                        <span class="check">✓</span>
+                        Your images are never stored permanently
+                    </li>
+                </ul>
+            </div>
+
+            <div class="upload-box" style="animation: fadeInRight 0.8s ease;">
+                <h2>🔬 Nail Analysis</h2>
+                <p class="subtitle">Drop your image below for instant diagnosis</p>
+
+                <form action="/predict" method="post" enctype="multipart/form-data" id="uploadForm">
+
+                    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click();">
+                        <span class="upload-icon">📤</span>
+                        <p>Drag & drop your image here<br>or <span class="browse-text">browse files</span></p>
+                    </div>
+
+                    <input type="file" name="file" id="fileInput" class="file-input" accept="image/*" required
+                        onchange="handleFile(this)">
+
+                    <p class="file-name" id="fileName"></p>
+
+                    <img id="previewImg" class="preview-image" alt="Preview">
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;"
+                        id="submitBtn">
+                        🧠 Analyze Nail
+                    </button>
+
+                    <div class="upload-formats">
+                        <span class="format-tag">JPG</span>
+                        <span class="format-tag">JPEG</span>
+                        <span class="format-tag">PNG</span>
+                        <span class="format-tag">Max 10MB</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TIPS SECTION ============ -->
+    <div class="features-section" style="background: #0f172a; padding: 60px;">
+        <div class="section-header">
+            <span class="section-tag" style="background:rgba(94,234,212,0.15); color:var(--primary-light);">Tips</span>
+            <h2 style="color: white;">For Best Results</h2>
+            <p style="color: rgba(255,255,255,0.5);">Follow these tips to get the most accurate diagnosis</p>
+        </div>
+        <div class="features-grid" style="max-width: 900px;">
+            <div class="feature-card"
+                style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="feature-icon icon-1">💡</div>
+                <h3 style="color: white;">Good Lighting</h3>
+                <p style="color: rgba(255,255,255,0.5);">Take photos in well-lit conditions. Natural light works best
+                    for accurate color representation.</p>
+            </div>
+            <div class="feature-card"
+                style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="feature-icon icon-2">📸</div>
+                <h3 style="color: white;">Close-Up Shot</h3>
+                <p style="color: rgba(255,255,255,0.5);">Capture a clear, close-up image of the affected nail. Ensure
+                    the nail fills most of the frame.</p>
+            </div>
+            <div class="feature-card"
+                style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="feature-icon icon-3">🖐️</div>
+                <h3 style="color: white;">Clean Nail</h3>
+                <p style="color: rgba(255,255,255,0.5);">Remove nail polish and clean the nail before taking the photo
+                    for accurate analysis.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💅 NailAI</h3>
+                <p>AI-powered nail disease detection system using deep learning.</p>
+                <div class="social-links">
+                    <a class="social-link">📘</a>
+                    <a class="social-link">🐦</a>
+                    <a class="social-link">📸</a>
+                    <a class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/nail">Diagnose</a>
+            </div>
+            <div class="footer-col">
+                <h4>Diseases</h4>
+                <a href="/disease/onychomycosis">Onychomycosis</a>
+                <a href="/disease/eczema">Eczema</a>
+                <a href="/disease/clubbing">Clubbing</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="/about#feedback">Contact Us</a>
+                <a href="/about">FAQ</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NailAI — Powered by Deep Learning (VGG16)</p>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // File handling
+        function handleFile(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('fileName').textContent = '📎 ' + file.name;
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById('previewImg');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+
+                document.getElementById('submitBtn').innerHTML = '🚀 Analyze Now';
+            }
+        }
+
+        // Drag and drop
+        const dropZone = document.getElementById('dropZone');
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                document.getElementById('fileInput').files = files;
+                handleFile(document.getElementById('fileInput'));
+            }
+        });
+    </script>
+
+</body>
+
+</html>

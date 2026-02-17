@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - NailAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <div class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">💅</div>
+            <h2>NailAI</h2>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/nail" class="active">Diagnose</a>
+            <div class="nav-search">
+                <span class="search-icon">🔍</span>
+                <form action="/search" method="get">
+                    <input type="text" name="q" placeholder="Search diseases...">
+                </form>
+            </div>
+            <a href="/nail" class="nav-btn">New Scan →</a>
+        </div>
+        <div class="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Hidden data holder -->
+    <span id="confidenceData" data-confidence="{{ confidence }}" style="display:none;"></span>
+
+    <!-- ============ RESULT SECTION ============ -->
+    <div class="result-section">
+        <div class="result-container">
+
+            <div class="result-header" style="animation: fadeInDown 0.8s ease;">
+                <span class="section-tag" style="background:rgba(94,234,212,0.15); color:var(--primary-light);">
+                    Analysis Complete
+                </span>
+                <h1>Diagnosis Result</h1>
+                <p>AI-powered analysis of your nail image</p>
+            </div>
+
+            <div class="result-grid">
+
+                <!-- Image Card -->
+                <div class="result-image-card" style="animation: fadeInLeft 0.8s ease 0.2s backwards;">
+                    <h3>📸 Uploaded Image</h3>
+                    <img src="{{ image }}" alt="Uploaded Nail" class="result-preview">
+
+                    <div style="margin-top: 30px; text-align: left;">
+                        <h3 style="margin-bottom: 15px;">📋 Analysis Summary</h3>
+                        <div class="info-row">
+                            <span class="info-label">Model</span>
+                            <span class="info-value">VGG16 (Transfer Learning)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Input Size</span>
+                            <span class="info-value">224 × 224 pixels</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Processing</span>
+                            <span class="info-value">Normalized (0-1 range)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Classes</span>
+                            <span class="info-value">20+ Nail Conditions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Card -->
+                <div class="result-details-card" style="animation: fadeInRight 0.8s ease 0.3s backwards;">
+
+                    <div class="result-disease-name">
+                        <div class="result-disease-icon">{{ info.icon }}</div>
+                        <div>
+                            <h2>{{ prediction }}</h2>
+                            <span class="severity-badge">
+                                {{ info.severity }} Severity
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Confidence - FIXED -->
+                    <div class="confidence-section">
+                        <div class="confidence-label">
+                            <span>Model Confidence</span>
+                            <span class="confidence-value" id="confValue"></span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Disease Info -->
+                    <div class="info-row">
+                        <span class="info-label">📝 Description</span>
+                        <span class="info-value">{{ info.description }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🔍 Symptoms</span>
+                        <span class="info-value">{{ info.symptoms }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">💊 Treatment</span>
+                        <span class="info-value">{{ info.treatment }}</span>
+                    </div>
+
+                    <div style="margin-top: 25px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="/nail" class="btn btn-primary">
+                            🔄 Scan Another
+                        </a>
+                        <a href="/disease/{{ prediction }}" class="btn btn-outline"
+                            style="border-color: rgba(255,255,255,0.2);">
+                            📖 Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 3 Predictions -->
+            {% if top3 %}
+            <div class="top3-section" style="animation: fadeInUp 0.8s ease 0.5s backwards;">
+                <h3>Top 3 Predictions</h3>
+                <div class="top3-card">
+                    {% for item in top3 %}
+                    <div class="top3-item">
+                        <span class="top3-rank">{{ loop.index }}</span>
+                        <span class="top3-name">{{ item.name }}</span>
+                        <span class="top3-conf">{{ item.confidence }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Disclaimer -->
+            <div style="max-width: 800px; margin: 40px auto 0; text-align: center; 
+                        animation: fadeInUp 0.8s ease 0.7s backwards;">
+                <div style="background: rgba(245,158,11,0.1); 
+                            border: 1px solid rgba(245,158,11,0.2); 
+                            border-radius: 16px; padding: 20px 30px;">
+                    <p style="color: var(--accent); font-size: 14px; 
+                              font-weight: 600; margin-bottom: 5px;">
+                        ⚠️ Medical Disclaimer
+                    </p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 13px; 
+                              line-height: 1.6;">
+                        This AI tool is for informational purposes only and should
+                        not replace professional medical advice. Please consult a
+                        qualified dermatologist for proper diagnosis and treatment.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💅 NailAI</h3>
+                <p>AI-powered nail disease detection system.</p>
+                <div class="social-links">
+                    <a class="social-link">📘</a>
+                    <a class="social-link">🐦</a>
+                    <a class="social-link">📸</a>
+                    <a class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/nail">Diagnose</a>
+            </div>
+            <div class="footer-col">
+                <h4>Diseases</h4>
+                <a href="/disease/onychomycosis">Onychomycosis</a>
+                <a href="/disease/eczema">Eczema</a>
+                <a href="/disease/clubbing">Clubbing</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="/about#feedback">Contact</a>
+                <a href="/about">FAQ</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NailAI — Powered by Deep Learning (VGG16)</p>
+        </div>
+    </div>
+
+    <!-- ============ SCRIPT ============ -->
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Progress bar animation
+        window.addEventListener('DOMContentLoaded', function () {
+            var confidence = document.getElementById('confidenceData')
+                .getAttribute('data-confidence');
+            var progressBar = document.getElementById('progressBar');
+            var confValue = document.getElementById('confValue');
+
+            confValue.textContent = confidence + '%';
+
+            setTimeout(function () {
+                progressBar.style.width = confidence + '%';
+            }, 300);
+        });
+    </script>
+
+</body>
+
+</html>

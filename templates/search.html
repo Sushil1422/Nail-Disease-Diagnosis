@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - NailAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <div class="navbar" id="navbar">
+        <div class="logo">
+            <div class="logo-icon">💅</div>
+            <h2>NailAI</h2>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/nail">Diagnose</a>
+            <a href="/nail" class="nav-btn">Start Free →</a>
+        </div>
+        <div class="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ============ SEARCH SECTION ============ -->
+    <div class="search-section">
+        <div class="search-header" style="animation: fadeInDown 0.8s ease;">
+            <span class="section-tag" style="background:rgba(94,234,212,0.15); color:var(--primary-light);">
+                Search
+            </span>
+            <h1>Search Nail Diseases</h1>
+            <p style="opacity: 0.5; margin-top: 8px;">
+                Find detailed information about nail conditions
+            </p>
+        </div>
+
+        <div class="search-bar-large" style="animation: fadeInUp 0.8s ease 0.2s backwards;">
+            <span class="search-icon-lg">🔍</span>
+            <form action="/search" method="get">
+                <input type="text" name="q" placeholder="Search for a nail disease..." value="{{ query }}" autofocus>
+            </form>
+        </div>
+
+        <!-- Search Results Count -->
+        {% if query %}
+        <p style="text-align:center; color:rgba(255,255,255,0.4); 
+                  margin-bottom:30px; animation: fadeInUp 0.5s ease;">
+            Found
+            <strong style="color: var(--primary-light);">
+                {{ results|length }}
+            </strong>
+            result(s) for "<strong>{{ query }}</strong>"
+        </p>
+        {% endif %}
+
+        <!-- Results Grid -->
+        {% if results %}
+        <div class="search-results-grid">
+            {% for item in results %}
+            <a href="/disease/{{ item.name }}" class="search-result-card" data-delay="{{ loop.index }}">
+                <span class="sr-icon">{{ item.info.icon }}</span>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.info.description }}</p>
+                <div style="margin-top: 12px;">
+                    <span class="format-tag" style="background:rgba(13,148,136,0.2); 
+                                 color:var(--primary-light);">
+                        {{ item.info.severity }}
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- No Results -->
+        {% elif query %}
+        <div class="no-results" style="animation: fadeInUp 0.6s ease;">
+            <span class="nr-icon">🔍</span>
+            <h3>No results found</h3>
+            <p>Try a different search term or browse all diseases</p>
+            <a href="/search?q=" class="btn btn-primary" style="margin-top: 20px;">
+                Browse All Diseases
+            </a>
+        </div>
+
+        <!-- Default State -->
+        {% else %}
+        <p style="text-align:center; color:rgba(255,255,255,0.4); 
+                  animation: fadeInUp 0.5s ease;">
+            Enter a search term to find nail diseases, or
+            <a href="/search?q=" style="color: var(--primary-light);">
+                browse all
+            </a>
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <div class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💅 NailAI</h3>
+                <p>AI-powered nail disease detection system.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/nail">Diagnose</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="/about#feedback">Contact</a>
+                <a href="/about">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NailAI — Powered by Deep Learning (VGG16)</p>
+        </div>
+    </div>
+
+    <!-- ============ SCRIPT ============ -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            var navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile nav toggle
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Animate search result cards on load
+        window.addEventListener('DOMContentLoaded', function () {
+            var cards = document.querySelectorAll('.search-result-card');
+            cards.forEach(function (card, index) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease ' + (index * 0.1) + 's';
+
+                setTimeout(function () {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
